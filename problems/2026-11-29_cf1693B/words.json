@@ -1,0 +1,65 @@
+[
+  {
+    "word": "nonnegative",
+    "zipf": 2.02,
+    "count": 1,
+    "phon": "'nɔn'ne^әtiv",
+    "trans": "a. [数]非负的,正的,零的"
+  },
+  {
+    "word": "vertices",
+    "zipf": 2.96,
+    "count": 3,
+    "phon": "'vә:tisi:z",
+    "trans": "n. 至高点；天顶；头顶（vertex的复数）"
+  },
+  {
+    "word": "integer",
+    "zipf": 3.02,
+    "count": 5,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "vertex",
+    "zipf": 3.21,
+    "count": 8,
+    "phon": "'vә:teks",
+    "trans": "n. 顶点, 最高点, 头顶, 天顶"
+  },
+  {
+    "word": "denote",
+    "zipf": 3.29,
+    "count": 2,
+    "phon": "di'nәut",
+    "trans": "vt. 指示, 表示"
+  },
+  {
+    "word": "decreasing",
+    "zipf": 3.68,
+    "count": 1,
+    "phon": "di'kri:siŋ",
+    "trans": "(12461/14946)"
+  },
+  {
+    "word": "rooted",
+    "zipf": 3.82,
+    "count": 1,
+    "phon": "'ru:tid",
+    "trans": "a. 生根的, 有根的, 根深蒂固的"
+  },
+  {
+    "word": "numbered",
+    "zipf": 3.82,
+    "count": 1,
+    "phon": "'nʌmbәd",
+    "trans": "a. 计数的, 编号的"
+  },
+  {
+    "word": "exceed",
+    "zipf": 3.92,
+    "count": 1,
+    "phon": "ik'si:d",
+    "trans": "vt. 超过, 超越, 胜过"
+  }
+]
