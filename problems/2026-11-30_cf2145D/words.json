@@ -1,0 +1,50 @@
+[
+  {
+    "word": "subsegments",
+    "zipf": 1.05,
+    "count": 1,
+    "trans": "(subsegment 的复数) [计] 子段"
+  },
+  {
+    "word": "permutation",
+    "zipf": 2.64,
+    "count": 8,
+    "phon": ".pә:mju'teiʃәn",
+    "trans": "n. 交换, 更动, 排列"
+  },
+  {
+    "word": "integer",
+    "zipf": 3.02,
+    "count": 7,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "inversion",
+    "zipf": 3.26,
+    "count": 5,
+    "phon": "in'vә:ʃәn",
+    "trans": "n. 倒转, 倒置, 倒装"
+  },
+  {
+    "word": "indices",
+    "zipf": 3.41,
+    "count": 2,
+    "phon": "'indisi:z",
+    "trans": "pl. 索引, 指针, 指数, 指标"
+  },
+  {
+    "word": "satisfying",
+    "zipf": 3.93,
+    "count": 1,
+    "phon": "'sætisfaiiŋ",
+    "trans": "a. 满意的, 充分的, 足可相信的"
+  },
+  {
+    "word": "construct",
+    "zipf": 3.98,
+    "count": 1,
+    "phon": "kәn'strʌkt",
+    "trans": "vt. 构造, 建造, 对...进行构思, 作图"
+  }
+]

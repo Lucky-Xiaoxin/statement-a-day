@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "contestId": 2145,
+  "index": "D",
+  "name": "Inversion Value of a Permutation",
+  "rating": 1800,
+  "tags": [
+    "constructive algorithms",
+    "dfs and similar",
+    "dp"
+  ],
+  "url": "https://codeforces.com/problemset/problem/2145/D"
+}
