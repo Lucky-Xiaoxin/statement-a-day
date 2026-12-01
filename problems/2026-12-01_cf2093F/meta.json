@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "contestId": 2093,
+  "index": "F",
+  "name": "Hackers and Neural Networks",
+  "rating": 1800,
+  "tags": [
+    "bitmasks",
+    "brute force",
+    "greedy"
+  ],
+  "url": "https://codeforces.com/problemset/problem/2093/F"
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "word": "uppercase",
+    "zipf": 2.47,
+    "count": 1,
+    "phon": "'ʌpәkeis",
+    "trans": "a. 大写字母的"
+  },
+  {
+    "word": "lowercase",
+    "zipf": 2.8,
+    "count": 1,
+    "phon": "'lәuәkeis",
+    "trans": "n. 小写字母"
+  },
+  {
+    "word": "integer",
+    "zipf": 3.02,
+    "count": 2,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "denoted",
+    "zipf": 3.17,
+    "count": 1,
+    "phon": "diˈnəutid",
+    "trans": "v. 为…的符号( denote的过去式和过去分词 ); 为…的名称; 指示; 指出"
+  },
+  {
+    "word": "blank",
+    "zipf": 3.26,
+    "count": 3,
+    "phon": "blæŋk",
+    "trans": "n. 空格, 空白"
+  },
+  {
+    "word": "array",
+    "zipf": 3.29,
+    "count": 17,
+    "phon": "ә'rei",
+    "trans": "n. 排列, 衣服, 大批, 军队"
+  },
+  {
+    "word": "transforms",
+    "zipf": 3.45,
+    "count": 1,
+    "phon": "trænsˈfɔ:mz",
+    "trans": "v. 改变( transform的第三人称单数 ); 使改变形态, 使改变外观（或性质）, 使改观"
+  },
+  {
+    "word": "alphabet",
+    "zipf": 3.7,
+    "count": 1,
+    "phon": "'ælfәbit",
+    "trans": "n. 字母"
+  },
+  {
+    "word": "hackers",
+    "zipf": 3.71,
+    "count": 5,
+    "trans": "n. 黑客, 骇客；电脑黑客（hacker的复数）"
+  },
+  {
+    "word": "neural",
+    "zipf": 3.76,
+    "count": 8,
+    "phon": "'njuәrәl",
+    "trans": "a. 神经的, 神经系统的, 神经中枢的, 背的"
+  },
+  {
+    "word": "specify",
+    "zipf": 3.78,
+    "count": 1,
+    "phon": "'spesifai",
+    "trans": "vt. 详列, 指定, 说明"
+  },
+  {
+    "word": "guarantee",
+    "zipf": 3.83,
+    "count": 3,
+    "phon": ".gærәn'ti:",
+    "trans": "n. 担保, 抵押品, 保证书"
+  },
+  {
+    "word": "sequence",
+    "zipf": 3.85,
+    "count": 7,
+    "phon": "'si:kwәns",
+    "trans": "n. 序列, 续发事件, 顺序, 连续"
+  },
+  {
+    "word": "phrases",
+    "zipf": 3.89,
+    "count": 1,
+    "trans": "n. 短语；词组；乐句；措词（phrase的复数）"
+  },
+  {
+    "word": "exceed",
+    "zipf": 3.92,
+    "count": 3,
+    "phon": "ik'si:d",
+    "trans": "vt. 超过, 超越, 胜过"
+  },
+  {
+    "word": "obtaining",
+    "zipf": 3.93,
+    "count": 3,
+    "trans": "(-/36739)"
+  },
+  {
+    "word": "consist",
+    "zipf": 3.94,
+    "count": 1,
+    "phon": "kәn'sist",
+    "trans": "vi. 组成, 存在于, 一致"
+  }
+]
