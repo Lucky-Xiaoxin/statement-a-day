@@ -1,0 +1,57 @@
+[
+  {
+    "word": "integer",
+    "zipf": 3.02,
+    "count": 12,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "satisfies",
+    "zipf": 3.2,
+    "count": 2,
+    "trans": "n. 满足因素"
+  },
+  {
+    "word": "indices",
+    "zipf": 3.41,
+    "count": 1,
+    "phon": "'indisi:z",
+    "trans": "pl. 索引, 指针, 指数, 指标"
+  },
+  {
+    "word": "incomplete",
+    "zipf": 3.85,
+    "count": 1,
+    "phon": ".inkәm'pli:t",
+    "trans": "a. 不完全的, 未完成的, 不完善的"
+  },
+  {
+    "word": "arbitrary",
+    "zipf": 3.85,
+    "count": 1,
+    "phon": "'ɑ:bitrәri",
+    "trans": "a. 任意的, 武断的, 专治的, 霸道的"
+  },
+  {
+    "word": "exceed",
+    "zipf": 3.92,
+    "count": 1,
+    "phon": "ik'si:d",
+    "trans": "vt. 超过, 超越, 胜过"
+  },
+  {
+    "word": "remembers",
+    "zipf": 3.93,
+    "count": 1,
+    "phon": "riˈmembəz",
+    "trans": "v. 记得, 牢记( remember的第三人称单数 ); 纪念; 记着; 回想起"
+  },
+  {
+    "word": "satisfy",
+    "zipf": 3.98,
+    "count": 1,
+    "phon": "'sætisfai",
+    "trans": "vt. 使满意, 满足, 符合, 使确信, 赔偿"
+  }
+]

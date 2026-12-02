@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03",
+  "contestId": 1981,
+  "index": "C",
+  "name": "Turtle and an Incomplete Sequence",
+  "rating": 1800,
+  "tags": [
+    "bitmasks",
+    "brute force",
+    "constructive algorithms",
+    "greedy",
+    "implementation",
+    "math"
+  ],
+  "url": "https://codeforces.com/problemset/problem/1981/C"
+}
