@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04",
+  "contestId": 1628,
+  "index": "A",
+  "name": "Meximum Array",
+  "rating": 1400,
+  "tags": [
+    "binary search",
+    "constructive algorithms",
+    "greedy",
+    "implementation",
+    "math",
+    "two pointers"
+  ],
+  "url": "https://codeforces.com/problemset/problem/1628/A"
+}
