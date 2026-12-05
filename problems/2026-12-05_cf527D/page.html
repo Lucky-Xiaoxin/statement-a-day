@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-05 · D. Clique Problem</title>
+<script>
+try { var _d = JSON.parse(localStorage.getItem('eqp1.dark')); if (_d === true || (_d === null && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--fg:#1c2733;--bg:#f6f7f9;--card:#fff;--line:#dde3ea;--dim:#8a94a0;--acc:#e8720c;
+  --gbg:#e4e8ee;--gfg:#5a6472;--defg:#3d4b5c;--prebg:#eef1f5;
+  --markbg:#fdf3d8;--markdimbg:#f1f2f4;--markdimfg:#a8b0ba;--track:#c9cfd8;color-scheme:light}
+:root.dark{--fg:#cdd3da;--bg:#24262b;--card:#2c2f35;--line:#3c4048;--dim:#8f97a3;--acc:#f0932f;
+  --gbg:#3a3f47;--gfg:#a8b0ba;--defg:#b9c0c9;--prebg:#212327;
+  --markbg:#443d22;--markdimbg:#2f3136;--markdimfg:#67707c;--track:#4a4f58;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--bg);
+  font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:880px;margin:0 auto;padding:20px 20px 70px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;color:var(--dim);font-size:14px}
+.badge{background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px;font-weight:600}
+.badge.gray{background:var(--gbg);color:var(--gfg)}
+h1{font-size:22px;margin:2px 0 4px}
+h1 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--line)}
+h2{font-size:17px;margin:34px 0 10px}
+.hint{color:var(--dim);font-size:13px;margin:2px 0 10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.toolbar button{border:1px solid var(--line);background:var(--card);border-radius:8px;
+  padding:5px 12px;font-size:13px;cursor:pointer;color:var(--fg)}
+.toolbar button:hover{border-color:var(--acc);color:var(--acc)}
+.switch{position:fixed;top:16px;right:18px;z-index:9;cursor:pointer;line-height:0}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{display:inline-block;width:42px;height:24px;border-radius:999px;
+  background:var(--track);position:relative;transition:background .2s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch input:checked + .track{background:var(--acc)}
+.switch input:checked + .track::after{left:21px}
+.switch input:focus-visible + .track{outline:2px solid var(--acc);outline-offset:2px}
+#words{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:4px 8px 4px 12px;font-size:14px;cursor:pointer;user-select:none;
+  display:inline-flex;align-items:center;gap:6px}
+.chip b{font-weight:600}
+.chip i{color:var(--dim);font-style:normal;font-size:11px}
+.chip u{text-decoration:none;color:var(--dim);font-size:11px}
+.chip .mini{border:0;background:none;cursor:pointer;color:var(--dim);font-size:12px;padding:0 2px}
+.chip .mini:hover{color:var(--acc)}
+.chip .mini.okb{color:var(--gfg)}
+.chip.known{opacity:.55}
+.chip.known b{text-decoration:line-through}
+.chip.known .mini.okb{color:var(--acc)}
+#defbox{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);
+  padding:10px 14px;font-size:14px;line-height:1.7;min-height:20px;color:var(--defg)}
+#defbox:empty{display:none}
+.tagchip{border:1px solid var(--line);border-radius:4px;font-size:10px;color:var(--gfg);
+  padding:0 4px;margin:0 2px;white-space:nowrap}
+.statement{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:6px 28px 16px;line-height:1.7;font-size:16px;overflow-wrap:break-word}
+.statement p{margin:.7em 0}
+.statement ul,.statement ol{margin:.5em 0;padding-left:1.6em}
+.statement pre{background:var(--prebg);padding:10px 12px;border-radius:6px;overflow:auto;font-size:14px}
+.statement img{max-width:100%}
+:root.dark .statement img{background:#fff;border-radius:4px}
+.statement .section-title{font-weight:700;margin:18px 0 2px;font-size:16.5px}
+.statement table{max-width:100%}
+/* 长公式不可换行，会把整页撑宽（手机端会因此整体缩放）。不改动公式本身的渲染，
+   只在段落级收纳溢出：段落超宽时自己横向滚动，页面宽度保持不变 */
+.statement p,.statement li{overflow-x:auto;overflow-y:hidden}
+.statement mjx-assistive-mml{width:1px;height:1px;overflow:hidden}
+mark.vw{background:var(--markbg);color:inherit;padding:0 1px;border-radius:3px}
+mark.vw.dim{background:var(--markdimbg);color:var(--markdimfg)}
+.zh{color:var(--dim);font-size:14.5px;line-height:1.7;border-left:2px solid var(--acc);
+  padding:2px 0 2px 10px;margin:4px 0 10px}
+body:not(.showtrans) .zh{display:none}
+li .zh{display:block;margin:2px 0 6px}
+body.nohl mark.vw{background:transparent;color:inherit}
+footer{margin-top:36px;color:var(--dim);font-size:12px;text-align:center}
+.footlinks a{color:var(--dim);text-decoration:none;text-transform:uppercase;letter-spacing:.12em}
+.footlinks a:hover{color:var(--acc)}
+.footlinks span{opacity:.5;margin:0 8px}
+@media (max-width:640px){
+  main{padding:14px 12px 56px}
+  .statement{padding:8px 14px 14px}
+  .switch{top:10px;right:12px}
+  h1{font-size:19px}
+  h2{margin-top:26px}
+}
+</style>
+</head>
+<body>
+<main>
+  <label class="switch" title="深色 / 浅色模式">
+    <input type="checkbox" id="chk-dark" aria-label="深色模式">
+    <span class="track"></span>
+  </label>
+  <div class="meta">
+    <span class="badge gray">2026-12-05</span>
+    <span class="badge">rating 1800</span>
+    <span>cf527D</span>
+    <span>#data structures #dp #greedy #implementation #sortings</span>
+    <a href="https://codeforces.com/problemset/problem/527/D" target="_blank">在 Codeforces 打开 ↗</a>
+  </div>
+  <h1>D. Clique Problem</h1>
+
+  <h2>今日生词 <span style="font-size:12px;color:var(--dim)">（按词频：越靠前越罕见）</span></h2>
+  <div class="hint">点词 = 看中文释义 · <b>✓</b> = 标记已认识（跨页记忆，存本浏览器） · 「补」= 阈值外保底词</div>
+  <div class="toolbar">
+    <button id="btn-trans" style="display:none">译文：关</button>
+    <button id="btn-hl">高亮：开</button>
+  </div>
+  <div id="words"></div>
+  <div id="defbox"></div>
+
+  <h2>题面</h2>
+  <div class="statement" lang="en"><div class="problem-statement"><div><p data-ti="0">The <mark class="vw" data-w="clique">clique</mark> problem is one of the most well-known <mark class="vw" data-w="np">NP</mark>-complete problems. Under some <mark class="vw" data-w="simplification">simplification</mark> it can be <mark class="vw" data-w="formulated">formulated</mark> as follows. Consider an <mark class="vw" data-w="undirected">undirected</mark> graph <span class="tex-span"><i>G</i></span>. It is required to find a <mark class="vw" data-w="subset">subset</mark> of <mark class="vw" data-w="vertices">vertices</mark> <span class="tex-span"><i>C</i></span> of the maximum size such that any two of them are connected by an edge in graph <span class="tex-span"><i>G</i></span>. Sounds simple, doesn't it? Nobody yet knows an algorithm that finds a solution to this problem in <mark class="vw" data-w="polynomial">polynomial</mark> time of the size of the graph. However, as with many other <mark class="vw" data-w="np">NP</mark>-complete problems, the <mark class="vw" data-w="clique">clique</mark> problem is easier if you consider a specific type of a graph.</p><p data-ti="1">Consider <span class="tex-span"><i>n</i></span> distinct points on a line. Let the <span class="tex-span"><i>i</i></span>-th point have the <mark class="vw" data-w="coordinate">coordinate</mark> <span class="tex-span"><i>x</i><sub class="lower-index"><i>i</i></sub></span> and <mark class="vw" data-w="weight">weight</mark> <span class="tex-span"><i>w</i><sub class="lower-index"><i>i</i></sub></span>. Let's form graph <span class="tex-span"><i>G</i></span>, whose <mark class="vw" data-w="vertices">vertices</mark> are these points and edges connect exactly the pairs of points <span class="tex-span">(<i>i</i>, <i>j</i>)</span>, such that the distance between them is not less than the sum of their <mark class="vw" data-w="weight">weights</mark>, or more formally: <span class="tex-span">|<i>x</i><sub class="lower-index"><i>i</i></sub> - <i>x</i><sub class="lower-index"><i>j</i></sub>| ≥ <i>w</i><sub class="lower-index"><i>i</i></sub> + <i>w</i><sub class="lower-index"><i>j</i></sub></span>.</p><p data-ti="2">Find the size of the maximum <mark class="vw" data-w="clique">clique</mark> in such graph.</p></div><div class="input-specification"><div class="section-title">Input</div><p data-ti="3">The first line contains the <mark class="vw" data-w="integer">integer</mark> <span class="tex-span"><i>n</i></span> (<span class="tex-span">1 ≤ <i>n</i> ≤ 200 000</span>) — the number of points.</p><p data-ti="4">Each of the next <span class="tex-span"><i>n</i></span> lines contains two numbers <span class="tex-span"><i>x</i><sub class="lower-index"><i>i</i></sub></span>, <span class="tex-span"><i>w</i><sub class="lower-index"><i>i</i></sub></span> (<span class="tex-span">0 ≤ <i>x</i><sub class="lower-index"><i>i</i></sub> ≤ 10<sup class="upper-index">9</sup>, 1 ≤ <i>w</i><sub class="lower-index"><i>i</i></sub> ≤ 10<sup class="upper-index">9</sup></span>) — the <mark class="vw" data-w="coordinate">coordinate</mark> and the <mark class="vw" data-w="weight">weight</mark> of a point. All <span class="tex-span"><i>x</i><sub class="lower-index"><i>i</i></sub></span> are different.</p></div><div class="output-specification"><div class="section-title">Output</div><p data-ti="5">Print a single number — the number of <mark class="vw" data-w="vertexes">vertexes</mark> in the maximum <mark class="vw" data-w="clique">clique</mark> of the given graph.</p></div><div class="note"><div class="section-title">Note</div><p data-ti="6">If you happen to know how to solve this problem without using the specific properties of the graph <mark class="vw" data-w="formulated">formulated</mark> in the problem statement, then you are able to get a prize of one million dollars!</p><p data-ti="7">The picture for the sample test.</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/317e3e714d5a38f48d4b3f5defb8fa4813896ce9.png" style="max-width: 100.0%;max-height: 100.0%;" /> </center></div></div></div>
+
+  <footer>
+    <nav class="footlinks">
+      <a href="https://github.com/Lucky-Xiaoxin" target="_blank" rel="noopener">GitHub</a><span>/</span><a href="mailto:yggdya@163.com">Email</a><span>/</span><a href="https://lucky-xiaoxin.github.io/xin-s-blog/" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <div style="margin-top:6px">由 scripts/fetch_daily.py 生成于 2026-12-05 13:26:29 · 公式由 MathJax 渲染（需联网）</div>
+  </footer>
+</main>
+<script>
+const WORDS = [{"word": "vertexes", "zipf": 1.17, "count": 1, "phon": "'vɜ:teksɪz", "trans": "n. 最高点( vertex的名词复数 ); 顶点; <数>（三角形、圆锥体等与底相对的）顶; （三角形、多边形等的）角的顶点"}, {"word": "undirected", "zipf": 2.12, "count": 1, "phon": ".ʌndi'rektid", "trans": "a. 未受指导的, 无姓名和地址的"}, {"word": "vertices", "zipf": 2.96, "count": 2, "phon": "'vә:tisi:z", "trans": "n. 至高点；天顶；头顶（vertex的复数）"}, {"word": "simplification", "zipf": 2.98, "count": 1, "phon": ".simplifi'keiʃәn", "trans": "n. 单一化, 单纯化, 简单化"}, {"word": "polynomial", "zipf": 3.11, "count": 1, "phon": ".pɒli'nәumiәl", "trans": "a. 多项式的, 多词学名的"}, {"word": "clique", "zipf": 3.15, "count": 4, "phon": "kli:k", "trans": "n. 派系, 集团"}, {"word": "integer", "zipf": 3.39, "count": 1, "phon": "'intidʒә", "trans": "n. 完整的事物, 整体, 整数"}, {"word": "formulated", "zipf": 3.52, "count": 2, "phon": "ˈfɔ:mjuleitid", "trans": "v. 构想出( formulate的过去式和过去分词 ); 规划; 确切地阐述; 用公式表示"}, {"word": "subset", "zipf": 3.53, "count": 1, "phon": "'sʌbset", "trans": "n. 子集"}, {"word": "np", "zipf": 3.57, "count": 2, "trans": "(-/28334)"}, {"word": "coordinate", "zipf": 3.82, "count": 2, "phon": "kәu'ɒ:dineit", "trans": "n. 同等的人(或物), 坐标"}, {"word": "weight", "zipf": 3.86, "count": 3}];
+const TRANS = ["派系问题是最著名的 NP 完全问题之一。经过一定程度的简化，它可以表述如下。考虑一个无向图 G 。需要找到最大尺寸的顶点 C 的子集，使得它们中的任何两个都通过图 G 中的边连接。听起来很简单，不是吗？目前还没有人知道有一种算法可以在图大小的多项式时间内找到该问题的解决方案。然而，与许多其他 NP 完全问题一样，如果考虑特定类型的图，集团问题会更容易。", "考虑一条线上的 n 个不同点。令第 i 个点的坐标为 x i ，权重为 w i 。让我们形成图 G ，其顶点是这些点，边恰好连接点对 ( i , j ) ，使得它们之间的距离不小于它们的权重之和，或更正式地说： | x i - x j | ≥ w i + w j 。", "找出该图中最大团的大小。", "第一行包含整数 n ( 1 ≤ n ≤ 200 000 ) — 点数。", "接下来的 n 行中的每一行包含两个数字 x i , w i ( 0 ≤ x i ≤ 10 9 , 1 ≤ w i ≤ 10 9 ) — 点的坐标和权重。所有 x i 都不同。", "打印单个数字 — 给定图的最大团中的顶点数。", "如果你碰巧知道如何在不使用问题陈述中表述的图的特定属性的情况下解决这个问题，那么你将能够获得一百万美元的奖金！", "样品测试的图片。"];
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('eqp1.' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('eqp1.' + k, JSON.stringify(v)); } catch {} }
+};
+let known = new Set(LS.get('known', []));
+let hl = LS.get('hl', true);
+let dark = LS.get('dark', null);
+if (dark === null) dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+
+const info = w => WORDS.find(x => x.word === w) || {};
+
+function render() {
+  const box = $('#words');
+  box.innerHTML = '';
+  const sorted = [...WORDS].sort((a, b) =>
+    (known.has(a.word) - known.has(b.word)) || ((a.bf ? 1 : 0) - (b.bf ? 1 : 0)) || a.zipf - b.zipf);
+  for (const item of sorted) {
+    const w = item.word;
+    const chip = document.createElement('span');
+    chip.className = 'chip' + (known.has(w) ? ' known' : '');
+    chip.title = 'Zipf ' + item.zipf + (item.bf ? ' · 阈值外补充' : '')
+      + (item.trans ? '\n' + item.trans : '');
+
+    const b = document.createElement('b'); b.textContent = w; chip.appendChild(b);
+    const z = document.createElement('i'); z.textContent = item.zipf; chip.appendChild(z);
+    if (item.count > 1) { const c = document.createElement('u'); c.textContent = '×' + item.count; chip.appendChild(c); }
+    if (item.bf) { const f = document.createElement('u'); f.textContent = '补'; chip.appendChild(f); }
+
+    const okb = document.createElement('button'); okb.className = 'mini okb'; okb.textContent = '✓';
+    okb.title = known.has(w) ? '已认识（点击取消）' : '标记已认识（跨页记忆）';
+    okb.onclick = e => { e.stopPropagation(); known.has(w) ? known.delete(w) : known.add(w); LS.set('known', [...known]); render(); updateMarks(); };
+    chip.appendChild(okb);
+
+    chip.onclick = () => lookup(w);
+    box.appendChild(chip);
+  }
+}
+
+function lookup(w) {
+  const box = $('#defbox');
+  const d = info(w);
+  const tags = (d.tags || '').split(' ').filter(Boolean).slice(0, 3)
+    .map(t => '<span class="tagchip">' + t.toUpperCase() + '</span>').join('');
+  if (!d.trans && !d.phon) {
+    box.innerHTML = '<b>' + w + '</b> ' + tags + ' — ECDICT 子集里没有这个词的释义';
+    return;
+  }
+  box.innerHTML = '<b>' + w + '</b> <i style="color:var(--dim)">' + (d.phon || '') + '</i> ' + tags + '<br>'
+    + (d.trans || '').split('\n').join('<br>');
+}
+
+function updateMarks() {
+  document.querySelectorAll('mark.vw').forEach(m =>
+    m.classList.toggle('dim', known.has(m.dataset.w)));
+}
+
+$('#btn-hl').onclick = () => { hl = !hl; LS.set('hl', hl); applyHl(); };
+function applyHl() {
+  document.body.classList.toggle('nohl', !hl);
+  $('#btn-hl').textContent = hl ? '高亮：开' : '高亮：关';
+}
+$('#chk-dark').onchange = e => { dark = e.target.checked; LS.set('dark', dark); applyTheme(); };
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', dark);
+  $('#chk-dark').checked = dark;
+}
+
+let transOn = LS.get('trans', false);
+function applyTrans() {
+  document.body.classList.toggle('showtrans', transOn);
+  $('#btn-trans').textContent = transOn ? '译文：开' : '译文：关';
+}
+if (TRANS.some(t => t)) {
+  $('#btn-trans').style.display = '';
+  document.querySelectorAll('[data-ti]').forEach(el => {
+    const zh = TRANS[+el.dataset.ti];
+    if (!zh) return;
+    const n = document.createElement(el.tagName === 'LI' ? 'span' : 'div');
+    n.className = 'zh';
+    n.textContent = zh;
+    if (el.tagName === 'LI') el.appendChild(n); else el.after(n);
+  });
+  $('#btn-trans').onclick = () => { transOn = !transOn; LS.set('trans', transOn); applyTrans(); };
+  applyTrans();
+}
+
+render();
+applyHl();
+applyTheme();
+updateMarks();
+</script>
+</body>
+</html>

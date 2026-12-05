@@ -1,0 +1,83 @@
+[
+  {
+    "word": "vertexes",
+    "zipf": 1.17,
+    "count": 1,
+    "phon": "'vɜ:teksɪz",
+    "trans": "n. 最高点( vertex的名词复数 ); 顶点; <数>（三角形、圆锥体等与底相对的）顶; （三角形、多边形等的）角的顶点"
+  },
+  {
+    "word": "undirected",
+    "zipf": 2.12,
+    "count": 1,
+    "phon": ".ʌndi'rektid",
+    "trans": "a. 未受指导的, 无姓名和地址的"
+  },
+  {
+    "word": "vertices",
+    "zipf": 2.96,
+    "count": 2,
+    "phon": "'vә:tisi:z",
+    "trans": "n. 至高点；天顶；头顶（vertex的复数）"
+  },
+  {
+    "word": "simplification",
+    "zipf": 2.98,
+    "count": 1,
+    "phon": ".simplifi'keiʃәn",
+    "trans": "n. 单一化, 单纯化, 简单化"
+  },
+  {
+    "word": "polynomial",
+    "zipf": 3.11,
+    "count": 1,
+    "phon": ".pɒli'nәumiәl",
+    "trans": "a. 多项式的, 多词学名的"
+  },
+  {
+    "word": "clique",
+    "zipf": 3.15,
+    "count": 4,
+    "phon": "kli:k",
+    "trans": "n. 派系, 集团"
+  },
+  {
+    "word": "integer",
+    "zipf": 3.39,
+    "count": 1,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "formulated",
+    "zipf": 3.52,
+    "count": 2,
+    "phon": "ˈfɔ:mjuleitid",
+    "trans": "v. 构想出( formulate的过去式和过去分词 ); 规划; 确切地阐述; 用公式表示"
+  },
+  {
+    "word": "subset",
+    "zipf": 3.53,
+    "count": 1,
+    "phon": "'sʌbset",
+    "trans": "n. 子集"
+  },
+  {
+    "word": "np",
+    "zipf": 3.57,
+    "count": 2,
+    "trans": "(-/28334)"
+  },
+  {
+    "word": "coordinate",
+    "zipf": 3.82,
+    "count": 2,
+    "phon": "kәu'ɒ:dineit",
+    "trans": "n. 同等的人(或物), 坐标"
+  },
+  {
+    "word": "weight",
+    "zipf": 3.86,
+    "count": 3
+  }
+]

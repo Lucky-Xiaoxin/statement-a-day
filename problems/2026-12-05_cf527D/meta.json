@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "contestId": 527,
+  "index": "D",
+  "name": "Clique Problem",
+  "rating": 1800,
+  "tags": [
+    "data structures",
+    "dp",
+    "greedy",
+    "implementation",
+    "sortings"
+  ],
+  "url": "https://codeforces.com/problemset/problem/527/D"
+}
