@@ -1,0 +1,37 @@
+[
+  {
+    "word": "modulo",
+    "zipf": 2.33,
+    "count": 1,
+    "phon": "'mɔdjulәu"
+  },
+  {
+    "word": "maximized",
+    "zipf": 2.63,
+    "count": 1,
+    "phon": "ˈmæksəˌmaɪzd",
+    "trans": "v. 使（某事物）增至最大限度( maximize的过去式和过去分词 ); 最大限度地利用（某事物）"
+  },
+  {
+    "word": "integer",
+    "zipf": 3.02,
+    "count": 4,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "indices",
+    "zipf": 3.41,
+    "count": 1,
+    "phon": "'indisi:z",
+    "trans": "pl. 索引, 指针, 指数, 指标"
+  },
+  {
+    "word": "consisting",
+    "zipf": 4.09,
+    "count": 1,
+    "bf": 1,
+    "phon": "kənˈsistɪŋ",
+    "trans": "v. 由…组成( consist的现在分词 ); 包括; 存在于; 表现为（常与 in 连用）"
+  }
+]

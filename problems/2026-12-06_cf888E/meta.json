@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-06",
+  "contestId": 888,
+  "index": "E",
+  "name": "Maximum Subsequence",
+  "rating": 1800,
+  "tags": [
+    "bitmasks",
+    "divide and conquer",
+    "meet-in-the-middle"
+  ],
+  "url": "https://codeforces.com/problemset/problem/888/E"
+}
