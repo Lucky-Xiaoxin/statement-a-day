@@ -1,0 +1,57 @@
+[
+  {
+    "word": "undirected",
+    "zipf": 2.12,
+    "count": 1,
+    "phon": ".ʌndi'rektid",
+    "trans": "a. 未受指导的, 无姓名和地址的"
+  },
+  {
+    "word": "ardor",
+    "zipf": 2.34,
+    "count": 1,
+    "phon": "'ɑ:dә",
+    "trans": "n. 热忱, 热情, 情欲, 激情, 灼热"
+  },
+  {
+    "word": "bidirectional",
+    "zipf": 2.55,
+    "count": 2,
+    "phon": ",baidi'rekʃәnәl",
+    "trans": "(28575/-)"
+  },
+  {
+    "word": "integer",
+    "zipf": 3.02,
+    "count": 2,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "corridor",
+    "zipf": 3.43,
+    "count": 9,
+    "phon": "'kɒridɒ:",
+    "trans": "n. 走廊, 回廊, 人口密集地带"
+  },
+  {
+    "word": "maze",
+    "zipf": 3.65,
+    "count": 3,
+    "phon": "meiz",
+    "trans": "n. 迷宫, 迷惘"
+  },
+  {
+    "word": "participant",
+    "zipf": 3.78,
+    "count": 4,
+    "phon": "pɑ:'tisipәnt",
+    "trans": "n. 参加者, 参与者"
+  },
+  {
+    "word": "descriptions",
+    "zipf": 3.92,
+    "count": 1,
+    "trans": "n. 说明, 说明书；摘要；描述（description的复数形式）"
+  }
+]
