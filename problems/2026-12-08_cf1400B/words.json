@@ -1,0 +1,82 @@
+[
+  {
+    "word": "smithing",
+    "zipf": 1.97,
+    "count": 1,
+    "phon": "s'mɪθɪŋ",
+    "trans": "n. 锻造"
+  },
+  {
+    "word": "ingot",
+    "zipf": 2.38,
+    "count": 1,
+    "phon": "'iŋgәt",
+    "trans": "n. 锭, 铸块"
+  },
+  {
+    "word": "integer",
+    "zipf": 3.02,
+    "count": 4,
+    "phon": "'intidʒә",
+    "trans": "n. 完整的事物, 整体, 整数"
+  },
+  {
+    "word": "blacksmith",
+    "zipf": 3.26,
+    "count": 2,
+    "phon": "'blæksmiθ",
+    "trans": "n. 铁匠"
+  },
+  {
+    "word": "axe",
+    "zipf": 3.41,
+    "count": 10,
+    "trans": "-2"
+  },
+  {
+    "word": "capacities",
+    "zipf": 3.44,
+    "count": 1,
+    "phon": "kəˈpæsitiz",
+    "trans": "n. 容量( capacity的名词复数 ); 才能; 性能; 生产能力"
+  },
+  {
+    "word": "rpg",
+    "zipf": 3.52,
+    "count": 1
+  },
+  {
+    "word": "follower",
+    "zipf": 3.56,
+    "count": 8,
+    "phon": "'fɒlәuә",
+    "trans": "n. 从者, 属下, 追补者"
+  },
+  {
+    "word": "sword",
+    "zipf": 3.76,
+    "count": 9,
+    "phon": "sɒ:d",
+    "trans": "n. 刀, 剑, 战争, 武力, 剑状物"
+  },
+  {
+    "word": "weights",
+    "zipf": 3.86,
+    "count": 2,
+    "trans": "n. 重量；砝码（weight的复数）"
+  },
+  {
+    "word": "exceed",
+    "zipf": 3.92,
+    "count": 1,
+    "phon": "ik'si:d",
+    "trans": "vt. 超过, 超越, 胜过"
+  },
+  {
+    "word": "melt",
+    "zipf": 3.96,
+    "count": 1,
+    "phon": "melt",
+    "trans": "n. 熔化, 熔化物, 溶解"
+  }
+]

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-08 · B. RPG Protagonist</title>
+<script>
+try { var _d = JSON.parse(localStorage.getItem('eqp1.dark')); if (_d === true || (_d === null && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{--fg:#1c2733;--bg:#f6f7f9;--card:#fff;--line:#dde3ea;--dim:#8a94a0;--acc:#e8720c;
+  --gbg:#e4e8ee;--gfg:#5a6472;--defg:#3d4b5c;--prebg:#eef1f5;
+  --markbg:#fdf3d8;--markdimbg:#f1f2f4;--markdimfg:#a8b0ba;--track:#c9cfd8;color-scheme:light}
+:root.dark{--fg:#cdd3da;--bg:#24262b;--card:#2c2f35;--line:#3c4048;--dim:#8f97a3;--acc:#f0932f;
+  --gbg:#3a3f47;--gfg:#a8b0ba;--defg:#b9c0c9;--prebg:#212327;
+  --markbg:#443d22;--markdimbg:#2f3136;--markdimfg:#67707c;--track:#4a4f58;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--bg);
+  font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:880px;margin:0 auto;padding:20px 20px 70px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;color:var(--dim);font-size:14px}
+.badge{background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px;font-weight:600}
+.badge.gray{background:var(--gbg);color:var(--gfg)}
+h1{font-size:22px;margin:2px 0 4px}
+h1 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--line)}
+h2{font-size:17px;margin:34px 0 10px}
+.hint{color:var(--dim);font-size:13px;margin:2px 0 10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.toolbar button{border:1px solid var(--line);background:var(--card);border-radius:8px;
+  padding:5px 12px;font-size:13px;cursor:pointer;color:var(--fg)}
+.toolbar button:hover{border-color:var(--acc);color:var(--acc)}
+.switch{position:fixed;top:16px;right:18px;z-index:9;cursor:pointer;line-height:0}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{display:inline-block;width:42px;height:24px;border-radius:999px;
+  background:var(--track);position:relative;transition:background .2s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch input:checked + .track{background:var(--acc)}
+.switch input:checked + .track::after{left:21px}
+.switch input:focus-visible + .track{outline:2px solid var(--acc);outline-offset:2px}
+#words{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:4px 8px 4px 12px;font-size:14px;cursor:pointer;user-select:none;
+  display:inline-flex;align-items:center;gap:6px}
+.chip b{font-weight:600}
+.chip i{color:var(--dim);font-style:normal;font-size:11px}
+.chip u{text-decoration:none;color:var(--dim);font-size:11px}
+.chip .mini{border:0;background:none;cursor:pointer;color:var(--dim);font-size:12px;padding:0 2px}
+.chip .mini:hover{color:var(--acc)}
+.chip .mini.okb{color:var(--gfg)}
+.chip.known{opacity:.55}
+.chip.known b{text-decoration:line-through}
+.chip.known .mini.okb{color:var(--acc)}
+#defbox{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);
+  padding:10px 14px;font-size:14px;line-height:1.7;min-height:20px;color:var(--defg)}
+#defbox:empty{display:none}
+.tagchip{border:1px solid var(--line);border-radius:4px;font-size:10px;color:var(--gfg);
+  padding:0 4px;margin:0 2px;white-space:nowrap}
+.statement{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:6px 28px 16px;line-height:1.7;font-size:16px;overflow-wrap:break-word}
+.statement p{margin:.7em 0}
+.statement ul,.statement ol{margin:.5em 0;padding-left:1.6em}
+.statement pre{background:var(--prebg);padding:10px 12px;border-radius:6px;overflow:auto;font-size:14px}
+.statement img{max-width:100%}
+:root.dark .statement img{background:#fff;border-radius:4px}
+.statement .section-title{font-weight:700;margin:18px 0 2px;font-size:16.5px}
+.statement table{max-width:100%}
+/* 长公式不可换行，会把整页撑宽（手机端会因此整体缩放）。不改动公式本身的渲染，
+   只在段落级收纳溢出：段落超宽时自己横向滚动，页面宽度保持不变 */
+.statement p,.statement li{overflow-x:auto;overflow-y:hidden}
+.statement mjx-assistive-mml{width:1px;height:1px;overflow:hidden}
+mark.vw{background:var(--markbg);color:inherit;padding:0 1px;border-radius:3px}
+mark.vw.dim{background:var(--markdimbg);color:var(--markdimfg)}
+.zh{color:var(--dim);font-size:14.5px;line-height:1.7;border-left:2px solid var(--acc);
+  padding:2px 0 2px 10px;margin:4px 0 10px}
+body:not(.showtrans) .zh{display:none}
+li .zh{display:block;margin:2px 0 6px}
+body.nohl mark.vw{background:transparent;color:inherit}
+footer{margin-top:36px;color:var(--dim);font-size:12px;text-align:center}
+.footlinks a{color:var(--dim);text-decoration:none;text-transform:uppercase;letter-spacing:.12em}
+.footlinks a:hover{color:var(--acc)}
+.footlinks span{opacity:.5;margin:0 8px}
+@media (max-width:640px){
+  main{padding:14px 12px 56px}
+  .statement{padding:8px 14px 14px}
+  .switch{top:10px;right:12px}
+  h1{font-size:19px}
+  h2{margin-top:26px}
+}
+</style>
+</head>
+<body>
+<main>
+  <label class="switch" title="深色 / 浅色模式">
+    <input type="checkbox" id="chk-dark" aria-label="深色模式">
+    <span class="track"></span>
+  </label>
+  <div class="meta">
+    <span class="badge gray">2026-12-08</span>
+    <span class="badge">rating 1700</span>
+    <span>cf1400B</span>
+    <span>#brute force #greedy #math</span>
+    <a href="https://codeforces.com/problemset/problem/1400/B" target="_blank">在 Codeforces 打开 ↗</a>
+  </div>
+  <h1>B. RPG Protagonist</h1>
+
+  <h2>今日生词 <span style="font-size:12px;color:var(--dim)">（按词频：越靠前越罕见）</span></h2>
+  <div class="hint">点词 = 看中文释义 · <b>✓</b> = 标记已认识（跨页记忆，存本浏览器） · 「补」= 阈值外保底词</div>
+  <div class="toolbar">
+    <button id="btn-trans" style="display:none">译文：关</button>
+    <button id="btn-hl">高亮：开</button>
+  </div>
+  <div id="words"></div>
+  <div id="defbox"></div>
+
+  <h2>题面</h2>
+  <div class="statement" lang="en"><div class="problem-statement"><div><p data-ti="0">You are playing one <mark class="vw" data-w="rpg">RPG</mark> from the 2010s. You are planning to raise your <mark class="vw" data-w="smithing">smithing</mark> skill, so you need as many resources as possible. So how to get resources? By stealing, of course.</p><p data-ti="1">You decided to rob a town's <mark class="vw" data-w="blacksmith">blacksmith</mark> and you take a <mark class="vw" data-w="follower">follower</mark> with you. You can carry at most \(p\) units and your <mark class="vw" data-w="follower">follower</mark> — at most \(f\) units.</p><p data-ti="2">In the <mark class="vw" data-w="blacksmith">blacksmith</mark> shop, you found \(cnt_s\) <mark class="vw" data-w="sword">swords</mark> and \(cnt_w\) war <mark class="vw" data-w="axe">axes</mark>. Each <mark class="vw" data-w="sword">sword</mark> <mark class="vw" data-w="weights">weights</mark> \(s\) units and each war <mark class="vw" data-w="axe">axe</mark> — \(w\) units. You don't care what to take, since each of them will <mark class="vw" data-w="melt">melt</mark> into one steel <mark class="vw" data-w="ingot">ingot</mark>.</p><p data-ti="3">What is the maximum number of weapons (both <mark class="vw" data-w="sword">swords</mark> and war <mark class="vw" data-w="axe">axes</mark>) you and your <mark class="vw" data-w="follower">follower</mark> can carry out from the shop?</p></div><div class="input-specification"><div class="section-title">Input</div><p data-ti="4">The first line contains a single <mark class="vw" data-w="integer">integer</mark> \(t\) (\(1 \le t \le 10^4\)) — the number of test cases.</p><p data-ti="5">The first line of each test case contains two <mark class="vw" data-w="integer">integers</mark> \(p\) and \(f\) (\(1 \le p, f \le 10^9\)) — yours and your <mark class="vw" data-w="follower">follower's</mark> <mark class="vw" data-w="capacities">capacities</mark>.</p><p data-ti="6">The second line of each test case contains two <mark class="vw" data-w="integer">integers</mark> \(cnt_s\) and \(cnt_w\) (\(1 \le cnt_s, cnt_w \le 2 \cdot 10^5\)) — the number of <mark class="vw" data-w="sword">swords</mark> and war <mark class="vw" data-w="axe">axes</mark> in the shop.</p><p data-ti="7">The third line of each test case contains two <mark class="vw" data-w="integer">integers</mark> \(s\) and \(w\) (\(1 \le s, w \le 10^9\)) — the <mark class="vw" data-w="weights">weights</mark> of each <mark class="vw" data-w="sword">sword</mark> and each war <mark class="vw" data-w="axe">axe</mark>.</p><p data-ti="8">It's guaranteed that the total number of <mark class="vw" data-w="sword">swords</mark> and the total number of war <mark class="vw" data-w="axe">axes</mark> in all test cases don't <mark class="vw" data-w="exceed">exceed</mark> \(2 \cdot 10^5\).</p></div><div class="output-specification"><div class="section-title">Output</div><p data-ti="9">For each test case, print the maximum number of weapons (both <mark class="vw" data-w="sword">swords</mark> and war <mark class="vw" data-w="axe">axes</mark>) you and your <mark class="vw" data-w="follower">follower</mark> can carry.</p></div><div class="note"><div class="section-title">Note</div><p data-ti="10">In the first test case: </p><ul> <li data-ti="11"> you should take \(3\) <mark class="vw" data-w="sword">swords</mark> and \(3\) war <mark class="vw" data-w="axe">axes</mark>: \(3 \cdot 5 + 3 \cdot 6 = 33 \le 33\) </li><li data-ti="12"> and your <mark class="vw" data-w="follower">follower</mark> — \(3\) <mark class="vw" data-w="sword">swords</mark> and \(2\) war <mark class="vw" data-w="axe">axes</mark>: \(3 \cdot 5 + 2 \cdot 6 = 27 \le 27\). </li></ul> \(3 + 3 + 3 + 2 = 11\) weapons in total.<p data-ti="13">In the second test case, you can take all available weapons even without your <mark class="vw" data-w="follower">follower's</mark> help, since \(5 \cdot 10 + 5 \cdot 10 \le 100\).</p><p data-ti="14">In the third test case, you can't take anything, but your <mark class="vw" data-w="follower">follower</mark> can take \(3\) war <mark class="vw" data-w="axe">axes</mark>: \(3 \cdot 5 \le 19\).</p></div></div></div>
+
+  <footer>
+    <nav class="footlinks">
+      <a href="https://github.com/Lucky-Xiaoxin" target="_blank" rel="noopener">GitHub</a><span>/</span><a href="mailto:yggdya@163.com">Email</a><span>/</span><a href="https://lucky-xiaoxin.github.io/xin-s-blog/" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <div style="margin-top:6px">由 scripts/fetch_daily.py 生成于 2026-12-08 17:11:51 · 公式由 MathJax 渲染（需联网）</div>
+  </footer>
+</main>
+<script>
+const WORDS = [{"word": "smithing", "zipf": 1.97, "count": 1, "phon": "s'mɪθɪŋ", "trans": "n. 锻造"}, {"word": "ingot", "zipf": 2.38, "count": 1, "phon": "'iŋgәt", "trans": "n. 锭, 铸块"}, {"word": "integer", "zipf": 3.02, "count": 4, "phon": "'intidʒә", "trans": "n. 完整的事物, 整体, 整数"}, {"word": "blacksmith", "zipf": 3.26, "count": 2, "phon": "'blæksmiθ", "trans": "n. 铁匠"}, {"word": "axe", "zipf": 3.41, "count": 10, "trans": "-2"}, {"word": "capacities", "zipf": 3.44, "count": 1, "phon": "kəˈpæsitiz", "trans": "n. 容量( capacity的名词复数 ); 才能; 性能; 生产能力"}, {"word": "rpg", "zipf": 3.52, "count": 1}, {"word": "follower", "zipf": 3.56, "count": 8, "phon": "'fɒlәuә", "trans": "n. 从者, 属下, 追补者"}, {"word": "sword", "zipf": 3.76, "count": 9, "phon": "sɒ:d", "trans": "n. 刀, 剑, 战争, 武力, 剑状物"}, {"word": "weights", "zipf": 3.86, "count": 2, "trans": "n. 重量；砝码（weight的复数）"}, {"word": "exceed", "zipf": 3.92, "count": 1, "phon": "ik'si:d", "trans": "vt. 超过, 超越, 胜过"}, {"word": "melt", "zipf": 3.96, "count": 1, "phon": "melt", "trans": "n. 熔化, 熔化物, 溶解"}];
+const TRANS = ["您正在玩一款 2010 年代的角色扮演游戏。您正计划提高您的锻造技能，因此您需要尽可能多的资源。那么如何获取资源呢？当然是通过偷窃。", "你决定抢劫一个城镇的铁匠，并带走了一名追随者。你最多可以携带 p 个单位，而你的追随者最多可以携带 f 个单位。", "在铁匠铺里，你找到了cntₛ剑和cntw战斧。每把剑的重量为 s 单位，每把战斧的重量为 w 单位。你不在乎拿什么，因为它们都会熔化成一颗钢锭。", "您和您的追随者可以从商店携带的武器（剑和战斧）的最大数量是多少？", "第一行包含一个整数 t ( 1 ≤ t ≤ 10⁴ ) — 测试用例的数量。", "每个测试用例的第一行包含两个整数 p 和 f ( 1 ≤ p, f ≤ 10⁹ ) — 您和您的追随者的容量。", "每个测试用例的第二行包含两个整数 cntₛ 和 cntw ( 1 ≤ cntₛ, cntw ≤ 2 · 10⁵ ) — 商店中剑和战斧的数量。", "每个测试用例的第三行包含两个整数 s 和 w (1 ≤ s, w ≤ 10⁹)——每把剑和每把战斧的重量。", "保证所有测试用例中剑的总数和战斧的总数不超过2·10⁵。", "对于每个测试用例，打印您和您的追随者可以携带的最大武器数量（剑和战斧）。", "在第一个测试用例中：", "你应该带3把剑和3把战斧：3·5+3·6=33≤33", "和你的追随者 — 3把剑和2把战斧：3·5+2·6=27≤27。", "在第二个测试用例中，即使没有追随者的帮助，您也可以拿走所有可用的武器，因为 5 · 10 + 5 · 10 ≤ 100 。", "在第三个测试用例中，你不能拿走任何东西，但你的追随者可以拿走3把战斧： 3 · 5 ≤ 19 。"];
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('eqp1.' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('eqp1.' + k, JSON.stringify(v)); } catch {} }
+};
+let known = new Set(LS.get('known', []));
+let hl = LS.get('hl', true);
+let dark = LS.get('dark', null);
+if (dark === null) dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+
+const info = w => WORDS.find(x => x.word === w) || {};
+
+function render() {
+  const box = $('#words');
+  box.innerHTML = '';
+  const sorted = [...WORDS].sort((a, b) =>
+    (known.has(a.word) - known.has(b.word)) || ((a.bf ? 1 : 0) - (b.bf ? 1 : 0)) || a.zipf - b.zipf);
+  for (const item of sorted) {
+    const w = item.word;
+    const chip = document.createElement('span');
+    chip.className = 'chip' + (known.has(w) ? ' known' : '');
+    chip.title = 'Zipf ' + item.zipf + (item.bf ? ' · 阈值外补充' : '')
+      + (item.trans ? '\n' + item.trans : '');
+
+    const b = document.createElement('b'); b.textContent = w; chip.appendChild(b);
+    const z = document.createElement('i'); z.textContent = item.zipf; chip.appendChild(z);
+    if (item.count > 1) { const c = document.createElement('u'); c.textContent = '×' + item.count; chip.appendChild(c); }
+    if (item.bf) { const f = document.createElement('u'); f.textContent = '补'; chip.appendChild(f); }
+
+    const okb = document.createElement('button'); okb.className = 'mini okb'; okb.textContent = '✓';
+    okb.title = known.has(w) ? '已认识（点击取消）' : '标记已认识（跨页记忆）';
+    okb.onclick = e => { e.stopPropagation(); known.has(w) ? known.delete(w) : known.add(w); LS.set('known', [...known]); render(); updateMarks(); };
+    chip.appendChild(okb);
+
+    chip.onclick = () => lookup(w);
+    box.appendChild(chip);
+  }
+}
+
+function lookup(w) {
+  const box = $('#defbox');
+  const d = info(w);
+  const tags = (d.tags || '').split(' ').filter(Boolean).slice(0, 3)
+    .map(t => '<span class="tagchip">' + t.toUpperCase() + '</span>').join('');
+  if (!d.trans && !d.phon) {
+    box.innerHTML = '<b>' + w + '</b> ' + tags + ' — ECDICT 子集里没有这个词的释义';
+    return;
+  }
+  box.innerHTML = '<b>' + w + '</b> <i style="color:var(--dim)">' + (d.phon || '') + '</i> ' + tags + '<br>'
+    + (d.trans || '').split('\n').join('<br>');
+}
+
+function updateMarks() {
+  document.querySelectorAll('mark.vw').forEach(m =>
+    m.classList.toggle('dim', known.has(m.dataset.w)));
+}
+
+$('#btn-hl').onclick = () => { hl = !hl; LS.set('hl', hl); applyHl(); };
+function applyHl() {
+  document.body.classList.toggle('nohl', !hl);
+  $('#btn-hl').textContent = hl ? '高亮：开' : '高亮：关';
+}
+$('#chk-dark').onchange = e => { dark = e.target.checked; LS.set('dark', dark); applyTheme(); };
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', dark);
+  $('#chk-dark').checked = dark;
+}
+
+let transOn = LS.get('trans', false);
+function applyTrans() {
+  document.body.classList.toggle('showtrans', transOn);
+  $('#btn-trans').textContent = transOn ? '译文：开' : '译文：关';
+}
+if (TRANS.some(t => t)) {
+  $('#btn-trans').style.display = '';
+  document.querySelectorAll('[data-ti]').forEach(el => {
+    const zh = TRANS[+el.dataset.ti];
+    if (!zh) return;
+    const n = document.createElement(el.tagName === 'LI' ? 'span' : 'div');
+    n.className = 'zh';
+    n.textContent = zh;
+    if (el.tagName === 'LI') el.appendChild(n); else el.after(n);
+  });
+  $('#btn-trans').onclick = () => { transOn = !transOn; LS.set('trans', transOn); applyTrans(); };
+  applyTrans();
+}
+
+render();
+applyHl();
+applyTheme();
+updateMarks();
+</script>
+</body>
+</html>
