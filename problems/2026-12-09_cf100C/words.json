@@ -1,0 +1,37 @@
+[
+  {
+    "word": "coder",
+    "zipf": 2.69,
+    "count": 1,
+    "phon": "'kәudә",
+    "trans": "n. 编码器"
+  },
+  {
+    "word": "integers",
+    "zipf": 3.02,
+    "count": 4,
+    "phon": "'ɪntɪdʒəz",
+    "trans": "n. 整数( integer的复数形式 )"
+  },
+  {
+    "word": "zeros",
+    "zipf": 3.06,
+    "count": 2,
+    "phon": "'zɪərəʊ",
+    "trans": "n. 零点, 零度"
+  },
+  {
+    "word": "programmers",
+    "zipf": 3.45,
+    "count": 1,
+    "phon": "ˈprəʊˌgræməz",
+    "trans": "n. （计算机的）程序员( programmer的复数形式 )"
+  },
+  {
+    "word": "contests",
+    "zipf": 3.7,
+    "count": 1,
+    "phon": "kənˈtests",
+    "trans": "v. 争夺, 竞争( contest的第三人称单数 ); 争辩, 提出异议"
+  }
+]

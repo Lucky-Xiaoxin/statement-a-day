@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "contestId": 100,
+  "index": "C",
+  "name": "A+B",
+  "rating": 1400,
+  "tags": [
+    "*special",
+    "implementation"
+  ],
+  "url": "https://codeforces.com/problemset/problem/100/C"
+}
